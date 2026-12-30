@@ -1,5 +1,6 @@
 package com.example.gradechecker;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -44,7 +45,13 @@ public class MainActivity extends AppCompatActivity {
 
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 wait.dismiss();
-                tvGrade.setText("Grade: " + toGrade(mark));
+                String grade = toGrade(mark);
+                tvGrade.setText("Grade: " + grade);
+
+                Intent intent = new Intent(MainActivity.this, ResultActivity.class);
+                intent.putExtra(ResultActivity.EXTRA_MARK, mark);
+                intent.putExtra(ResultActivity.EXTRA_GRADE, grade);
+                startActivity(intent);
             }, 1500);
         });
 
